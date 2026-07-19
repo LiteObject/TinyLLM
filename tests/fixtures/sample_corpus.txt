@@ -1,0 +1,187 @@
+The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog again.
+A deterministic corpus for BPE training tests must contain repeated patterns to produce meaningful merges.
+This corpus will be used to verify that BPE vocabulary construction is deterministic and produces consistent results across multiple runs.
+
+The cat sat on the mat. The cat sat on the hat. The cat sat on the bat.
+Repeated phrases like "The cat sat on the" should merge into longer tokens during BPE training.
+Testing whitespace: spaces, tabs	and
+newlines are preserved.
+
+Unicode support: émojis 🎉, CJK characters 你好世界, and mathematical symbols ∑∫∂.
+The tokenizer must handle all Unicode code points correctly.
+
+Testing edge cases:
+- Empty strings should encode to empty sequences.
+- Single characters should round-trip correctly: a b c 1 2 3 ! @ #
+- Long sequences of repeated text: aaaaaaaaaa bbbbbbbbbb cccccccccc
+- Punctuation: Hello, world! How are you? I'm fine, thank you.
+- Special characters: $100 & 50% = $150 + tax @ 10%
+
+Compression example for BPE:
+The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog.
+(Repeated sentence should demonstrate BPE compression vs character-level tokenization)
+
+More text to reach approximately 10 KB:
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+The history of language models:
+In the beginning, there were rule-based systems. Then came statistical models. Now we have neural networks.
+Word embeddings transformed natural language processing. Word2Vec and GloVe learned semantic relationships from text.
+Recurrent neural networks could handle sequences. LSTMs and GRUs solved the vanishing gradient problem.
+Attention mechanisms changed everything. The Transformer architecture eliminated recurrence entirely.
+BERT showed the power of bidirectional pretraining. GPT demonstrated that language models could generate coherent text.
+Modern LLMs like GPT-3, GPT-4, and Claude can perform many tasks with minimal examples.
+
+Tokenization is fundamental:
+Character-level tokenization is simple but produces long sequences.
+Word-level tokenization handles known words well but struggles with rare words and new words.
+Subword tokenization like BPE balances vocabulary size and sequence length.
+BPE learns the most frequent patterns in the training data.
+The merge operation combines adjacent tokens into longer tokens.
+Deterministic tie-breaking ensures reproducible results.
+
+Testing determinism:
+abababababababababababababababababababababababababab
+cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd
+efefefefefefefefefefefefefefefefefefefefefefefefef
+ghghghghghghghghghghghghghghghghghghghghghghghghghgh
+
+The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.
+The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.
+
+Testing whitespace preservation:
+Line 1
+	Line 2 with tab
+		Line 3 with double tab
+   Line 4 with spaces
+
+Multiple    spaces    between    words.
+Trailing spaces:    
+	Mixed whitespace: 	   	  
+
+Final section to ensure corpus is approximately 10 KB:
+A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+a b c d e f g h i j k l m n o p q r s t u v w x y z
+0 1 2 3 4 5 6 7 8 9
+
+Repeated patterns for merge testing:
+the the the the the the the the the the
+and and and and and and and and and and
+for for for for for for for for for for
+
+Common English bigrams:
+th he er on an re nd at in es
+st or te ed is it al le se me
+
+Common English trigrams:
+the and ing her hat his tha ere for ent
+
+Testing large vocabulary expansion:
+abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+
+The end of the deterministic test corpus. This corpus should be exactly the same on every run.
+Total size is designed to be approximately 10 KB for reasonable BPE training time on desktop hardware.
+Determinism is critical for reproducible test results.
+
+Final repeated pattern:
+test test test test test test test test test test
+data data data data data data data data data data
+corpus corpus corpus corpus corpus corpus corpus
+merge merge merge merge merge merge merge merge
+token token token token token token token token
+vocab vocab vocab vocab vocab vocab vocab vocab
+
+Unicode symbols: ™ © ® ° ± × ÷ ≠ ≤ ≥ ∞ π φ θ λ μ σ ω Δ Σ Π Ω
+Emoji: 😀 😁 😂 🤣 😃 😄 😅 😆 😉 😊 😋 😎 😍 😘 🥰 😗 😙 😚
+CJK: 你好世界 こんにちは世界 안녕하세요세계
+
+Additional repeated content for merge testing:
+one two three four five six seven eight nine ten
+eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty
+one two three four five six seven eight nine ten
+eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty
+one two three four five six seven eight nine ten
+eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty
+
+The cat in the hat sat on a mat with a bat and a rat.
+The cat in the hat sat on a mat with a bat and a rat.
+The cat in the hat sat on a mat with a bat and a rat.
+The cat in the hat sat on a mat with a bat and a rat.
+The cat in the hat sat on a mat with a bat and a rat.
+
+Here is a longer paragraph that contains many common English words and phrases that should produce interesting BPE merges when trained.
+Natural language contains many repeated patterns like "the", "and", "that", "have", "with", "this", "from", "they", "were", "when", "what", "which", "their", "there", "about", "would", "these", "other", "could", "also", "after", "first", "being", "through", "before", "between", "without", "under", "within", "along", "following", "around", "across", "against", "during", "without", "throughout", "beneath", "beyond".
+
+Even more text to ensure the corpus reaches the target size of approximately ten kilobytes.
+Ten kilobytes is ten thousand two hundred forty bytes.
+This is a good size for BPE training tests because it is small enough to train quickly
+but large enough to produce meaningful merges.
+The deterministic nature of the corpus ensures reproducible test results across different runs.
+
+One two three four five six seven eight nine ten.
+One two three four five six seven eight nine ten.
+One two three four five six seven eight nine ten.
+One two three four five six seven eight nine ten.
+
+Testing long repeated patterns for BPE compression:
+abc abc abc abc abc abc abc abc abc abc
+def def def def def def def def def def
+ghi ghi ghi ghi ghi ghi ghi ghi ghi ghi
+jkl jkl jkl jkl jkl jkl jkl jkl jkl jkl
+mno mno mno mno mno mno mno mno mno mno
+pqr pqr pqr pqr pqr pqr pqr pqr pqr pqr
+stu stu stu stu stu stu stu stu stu stu
+vwx vwx vwx vwx vwx vwx vwx vwx vwx vwx
+yzy yzy yzy yzy yzy yzy yzy yzy yzy yzy
+
+End of corpus.
+
+Additional filler text to reach the target corpus size for BPE training tests.
+This filler text contains many repeated patterns to ensure BPE can learn meaningful merges.
+the quick brown fox the quick brown fox the quick brown fox the quick brown fox
+the quick brown fox the quick brown fox the quick brown fox the quick brown fox
+the quick brown fox the quick brown fox the quick brown fox the quick brown fox
+the quick brown fox the quick brown fox the quick brown fox the quick brown fox
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt
+ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation
+ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in
+reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur
+sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id
+est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor
+
+Tokenization tokenization tokenization tokenization tokenization tokenization
+Tokenizer tokenizer tokenizer tokenizer tokenizer tokenizer tokenizer tokenizer
+Merge merge merge merge merge merge merge merge merge merge merge merge merge
+Compression compression compression compression compression compression compression
+Vocabulary vocabulary vocabulary vocabulary vocabulary vocabulary vocabulary vocabulary
+Educational educational educational educational educational educational educational
+Byte pair encoding byte pair encoding byte pair encoding byte pair encoding byte pair
+Character level character level character level character level character level
+Subword subword subword subword subword subword subword subword subword subword
+
+Testing numbers and punctuation: 1234567890 1234567890 1234567890 1234567890 1234567890
+Testing symbols: !@#$%^&*() !@#$%^&*() !@#$%^&*() !@#$%^&*() !@#$%^&*()
+Testing mixed case: AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+Testing mixed case: AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+Testing mixed case: AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+
+This text is designed to be used with the TinyLLM educational project.
+The purpose is to test BPE tokenizer vocabulary construction and determinism.
+Multiple runs on this same corpus should produce identical merge rules and token IDs.
+This is critical for reproducible machine learning experiments and educational examples.
+
+The end of the sample corpus for BPE training tests.
+Total size should now be approximately ten kilobytes.
+This provides enough data for meaningful BPE merge learning
+without requiring excessive training time during unit tests.

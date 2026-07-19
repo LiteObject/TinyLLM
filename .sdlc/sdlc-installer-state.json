@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "installer": "Copilot-SDLC-Demo",
+  "template": "base",
+  "extensions": [],
+  "files": [
+    {
+      "path": ".github/agents/architect.agent.md",
+      "hash": "98F0271FDB0F6163DEDBEFAF5FA92D4795824B681A5FCBA630A47FE11DFB1C85"
+    },
+    {
+      "path": ".github/agents/designer.agent.md",
+      "hash": "8D2B726C5D7C9658C47A862D06A83C820BECC79916CB72F104B95EE4EC45560A"
+    },
+    {
+      "path": ".github/agents/developer.agent.md",
+      "hash": "1A0D0780EA01BF24F04B69F0F6C699A695CA72A0606BC2856E3969DE33AB3F82"
+    },
+    {
+      "path": ".github/agents/pm.agent.md",
+      "hash": "DAA49C9F1D5CC2F35E03C598D33D72A28C2E2DA23D7A6D37688471175C1770A5"
+    },
+    {
+      "path": ".github/agents/qa.agent.md",
+      "hash": "5A026F648D19A832B6560A233943F26CC1B69684785A303EE5CA836697A8EA9D"
+    },
+    {
+      "path": ".github/agents/reviewer.agent.md",
+      "hash": "1313F6C8E6480569F77BCADA32493A1FF82879A3055DE2D30EC9708E563A351B"
+    },
+    {
+      "path": ".github/agents/sdlc-supervisor.agent.md",
+      "hash": "F0354AF2B4F8F0F8D7D18B11E4C4077B592AF8EA4CD10852B6B93D9E1AC4FDAE"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "hash": "DCFD03E721BAB849768D472A36575E9B9FF27EF844B527A1C7D67A693077EA89"
+    },
+    {
+      "path": ".github/instructions/coding-standards.instructions.md",
+      "hash": "D02BBC822F0BA2DE4AFEAD5C490B57CEF2670F88D666DE0063EAFAFC5DF7B61E"
+    },
+    {
+      "path": ".github/instructions/scope-audit.instructions.md",
+      "hash": "1A5379F981A88A4934C6B30CBB9E638049D8F182F904F0C7B37254809C18D5AA"
+    },
+    {
+      "path": ".github/instructions/testing-standards.instructions.md",
+      "hash": "95E7B1C7B3F6626DBA308592864904EC3692FD2EEE2B940E60552114DE0585CE"
+    },
+    {
+      "path": ".github/prompts/fix-failing-tests.prompt.md",
+      "hash": "815A9990314ACB929C655B8E8D5AF5B2958550C4EA0270B17FA136275364A223"
+    },
+    {
+      "path": ".github/prompts/handoff.prompt.md",
+      "hash": "A0E284199DBA87CEBA5DF3A6329289B6C52A7937BD1C1ADE9A33BBEFA7EEF932"
+    },
+    {
+      "path": ".github/prompts/start-new-feature.prompt.md",
+      "hash": "E282200A822F5AD9F6ECF3F1D433E46AF360BBD7CF34DB38DF1A54C010821264"
+    },
+    {
+      "path": "scripts/check-phase.ps1",
+      "hash": "FE49D8AFA160975CA3CC132EF1A6F9EF7198108DAF319428D278E43656A69604"
+    },
+    {
+      "path": "scripts/check-phase.sh",
+      "hash": "2D0080AFD6B3E745158393EF190B0359A221F3128F6C0D3BC5F5E98E4C4CA38C"
+    },
+    {
+      "path": "scripts/scope-audit.ps1",
+      "hash": "0109DB434A1DD132D7E7244A7E05E21B022E4CBC4252BA429352ED6FD6FC75DE"
+    },
+    {
+      "path": "scripts/scope-audit.sh",
+      "hash": "8E0DC7A3F6365CCA6266EDC321696A5402E853FA4FB9F6230DFCDFFA093EAFC4"
+    }
+  ]
+}

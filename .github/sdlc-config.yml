@@ -1,0 +1,79 @@
+# SDLC Configuration
+# ==================
+# Single source of truth for stack-specific settings.
+# Every agent reads this via the shared copilot-instructions.md reference.
+#
+# From the template authoring repository, scaffold this into your project with:
+#   ./tools/scaffold-sdlc.ps1 -Target ../my-project
+# Then edit this file to match your stack. This repository currently contains
+# the project roadmap and SDLC documentation; the implementation stack remains
+# intentionally undecided until the Architect phase.
+
+# ── Stack ───────────────────────────────────────────
+stack:
+  # Primary languages used in this project.
+  languages: [python]
+
+  # Frameworks in use (frontend and backend).
+  frameworks: []
+
+  # Package manager / build tool.
+  package_manager: pip
+  # Using pip for pytest and pytest-cov dev dependencies
+
+  # The command that produces a clean build (zero errors).
+  build_command: "python -m py_compile src/tinyllm/**/*.py"
+  # Compiles all Python files to verify syntax correctness
+
+# ── Testing ─────────────────────────────────────────
+testing:
+  # Test framework the QA agent should use.
+  framework: pytest
+
+  # Command the QA agent runs to execute the full test suite.
+  command: "pytest tests/ -v"
+
+  # Directories containing test files (relative to repo root).
+  directories: [tests]
+
+# ── Linting & Formatting ────────────────────────────
+linting:
+  # Linter commands (one per language or tool).
+  commands: []
+  # Optional: Add flake8, pylint, or ruff when desired
+
+  # Formatter commands (one per language or tool).
+  formatters: []
+  # Optional: Add black or autopep8 when desired
+
+# ── Conventions ─────────────────────────────────────
+conventions:
+  # Line length target (if your formatter enforces one).
+  max_line_length: 120
+
+  # Indentation style.
+  indent: spaces  # spaces | tabs
+
+  # Quote style preference.
+  quotes: single   # single | double
+
+  # Semicolons?
+  semicolons: false
+
+# ── Integrations ────────────────────────────────────
+integrations:
+  # Enable PR-based autonomous test/fix loop via GitHub Copilot coding agent.
+  # Requires the repo to be hosted on GitHub.
+  copilot_coding_agent: false
+
+  # Enable the deployment readiness gate before DONE.
+  deployment_readiness_gate: false
+
+# ── Design System (frontend/UI projects only) ───────
+design_system:
+  # CSS framework or design system in use.
+  framework: ""
+  # Examples: tailwind, bootstrap, material-ui, custom
+
+  # Accessibility target.
+  a11y_target: WCAG 2.1 AA
