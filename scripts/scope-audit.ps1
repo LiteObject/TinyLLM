@@ -13,9 +13,9 @@
     as a pre-commit hook or CI step.
 
     Exit codes:
-      0 — All changes within planned scope.
-      1 — Scope creep or missing files detected.
-      2 — Could not parse the spec file.
+    0 - All changes within planned scope.
+    1 - Scope creep or missing files detected.
+    2 - Could not parse the spec file.
 
 .PARAMETER SpecPath
     Path to the spec file. Defaults to docs/spec.md in the repo root.
@@ -57,7 +57,7 @@ if (-not (Test-Path $SpecPath)) {
 
 $content = Get-Content $SpecPath -Raw
 
-# ── Extract the planned file list ─────────────────
+# -- Extract the planned file list -----------------
 # Look for the File Structure section under Implementation Plan.
 # Expected format:
 #   ## File Structure
@@ -92,7 +92,7 @@ Write-Host "Planned files: $($plannedFiles.Count)"
 Write-Host "Base ref: $BaseRef"
 Write-Host ""
 
-# ── Get the actual changed files ──────────────────
+# -- Get the actual changed files ------------------
 $changedFiles = @()
 
 try {
@@ -111,7 +111,7 @@ try {
     }
 
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) {
-        Write-Host "[WARN] git diff returned exit code $LASTEXITCODE — is this a git repository with commits?"
+        Write-Host "[WARN] git diff returned exit code $LASTEXITCODE - is this a git repository with commits?"
     }
 } finally {
     Pop-Location
@@ -126,7 +126,7 @@ Write-Host "Changed files ($($changedFiles.Count)):"
 foreach ($f in $changedFiles) { Write-Host "  $f" }
 Write-Host ""
 
-# ── Classify each changed file ────────────────────
+# -- Classify each changed file --------------------
 $inScope = [System.Collections.Generic.List[string]]::new()
 $scopeCreep = [System.Collections.Generic.List[string]]::new()
 
@@ -159,7 +159,7 @@ foreach ($file in $changedFiles) {
     }
 }
 
-# ── Detect planned files NOT created ───────────────
+# -- Detect planned files NOT created ---------------
 $missingFiles = [System.Collections.Generic.List[string]]::new()
 foreach ($planFile in $plannedFiles) {
     # Skip directory-wide patterns like "src/" or globs when checking existence.
@@ -172,7 +172,7 @@ foreach ($planFile in $plannedFiles) {
     }
 }
 
-# ── Report ────────────────────────────────────────
+# -- Report -----------------------------------------
 Write-Host "=== Results ==="
 Write-Host ""
 
@@ -186,14 +186,14 @@ if ($inScope.Count -gt 0) {
 
 if ($scopeCreep.Count -gt 0) {
     $hasIssues = $true
-    Write-Host "[SCOPE_CREEP] ($($scopeCreep.Count) files) — touched files NOT in the plan:"
+    Write-Host "[SCOPE_CREEP] ($($scopeCreep.Count) files) - touched files NOT in the plan:"
     foreach ($f in $scopeCreep) { Write-Host "  !!  $f" }
     Write-Host ""
 }
 
 if ($missingFiles.Count -gt 0) {
     $hasIssues = $true
-    Write-Host "[MISSING] ($($missingFiles.Count) files) — planned files NOT created:"
+    Write-Host "[MISSING] ($($missingFiles.Count) files) - planned files NOT created:"
     foreach ($f in $missingFiles) { Write-Host "  ??  $f" }
     Write-Host ""
 }
@@ -203,7 +203,7 @@ if (-not $hasIssues) {
     Write-Host ""
 }
 
-# ── Summary JSON (for programmatic consumers) ─────
+# -- Summary JSON (for programmatic consumers) ------
 $summary = @{
     planned    = $plannedFiles.Count
     changed    = $changedFiles.Count

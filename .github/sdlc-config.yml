@@ -22,7 +22,7 @@ stack:
   # Using pip for pytest and pytest-cov dev dependencies
 
   # The command that produces a clean build (zero errors).
-  build_command: "python -m py_compile src/tinyllm/**/*.py"
+  build_command: "python -m compileall -q src/tinyllm"
   # Compiles all Python files to verify syntax correctness
 
 # ── Testing ─────────────────────────────────────────
@@ -66,7 +66,7 @@ integrations:
   # Requires the repo to be hosted on GitHub.
   copilot_coding_agent: false
 
-  # Enable the deployment readiness gate before DONE.
+  # Permanently disabled: this project is not deployed.
   deployment_readiness_gate: false
 
 # ── Design System (frontend/UI projects only) ───────
