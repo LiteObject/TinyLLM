@@ -5,6 +5,9 @@ learning. It favors clear implementations, observable intermediate results,
 and tests over production performance. The learning plan is documented in the
 [TinyLLM roadmap](building-a-tiny-educational-llm.md).
 
+Use the [learner-facing glossary](docs/glossary.md) to follow the project's
+terms and their relationships across the current phases.
+
 ## Current scope
 
 The documented learner-facing implementation currently includes:
@@ -18,9 +21,9 @@ The documented learner-facing implementation currently includes:
   absolute positional vectors using an element-wise sum. The tables are
   seeded and inspectable; Phase 2 does not provide parameter updates or
   training.
-- Phase 3's current single-head, unmasked self-attention implementation in
-  `src/tinyllm/attention.py`. Phase 3 remains the active project phase and is
-  still unverified.
+- Phase 3's single-head, unmasked self-attention implementation in
+  `src/tinyllm/attention.py`, with the Phase 4 causal behavior available as a
+  per-call opt-in. Phase 4 validation is still pending.
 
 ## Repository layout
 
@@ -32,7 +35,7 @@ src/tinyllm/
 examples/
   observe_vocab.py        Vocabulary inspection and BPE trace demo
   compare_tokenizers.py   Character-versus-BPE comparison demo
-  observe_attention.py    Demonstration of the current Phase 3 attention
+  observe_attention.py    Demonstration of unmasked and causal attention
 tests/                    pytest test suite and corpus fixture
 docs/spec.md              Requirements, design decisions, and project state
 building-a-tiny-educational-llm.md
@@ -85,8 +88,8 @@ python examples/observe_vocab.py bpe --bpe-vocab-size 100 --text "Hello, world!"
 `observe_vocab.py` can also export the inspected vocabulary with
 `--export-json path/to/vocab.json`.
 
-The attention observation script demonstrates the current Phase 3 single-head,
-unmasked self-attention implementation. Phase 3 remains active but unverified:
+The attention observation script prints both the Phase 3 unmasked matrix and the
+Phase 4 causal matrix. The causal mode is opt-in and remains under validation:
 
 ```text
 python examples/observe_attention.py
@@ -120,6 +123,25 @@ vectors = layer.embed(token_ids)
 print(len(vectors), len(vectors[0]))
 ```
 
+Attention weights and outputs remain unmasked by default. Pass the keyword-only
+`causal=True` option to restrict each query to its current and previous keys;
+`project()` and `compute_scores()` remain unchanged, and `compute_scores()`
+continues to return the unmasked score matrix:
+
+```python
+from tinyllm.attention import SingleHeadSelfAttention
+
+attention = SingleHeadSelfAttention(
+  input_dim=layer.embedding_dim,
+  key_dim=4,
+  value_dim=8,
+  seed=8,
+)
+unmasked_weights = attention.compute_attention_weights(vectors)
+causal_weights = attention.compute_attention_weights(vectors, causal=True)
+causal_output = attention.forward(vectors, causal=True)
+```
+
 ## Design choices
 
 The choices recorded in [docs/spec.md](docs/spec.md) include:
@@ -136,10 +158,11 @@ The choices recorded in [docs/spec.md](docs/spec.md) include:
 
 ## Status and roadmap
 
-Phase 3 is the active project phase. Its current single-head, unmasked
-self-attention implementation lives in `src/tinyllm/attention.py`, and
-`examples/observe_attention.py` demonstrates it. Phase 3 remains unverified.
-Causal masking, transformer blocks, training and backpropagation, text
-generation, and a KV cache remain deferred to later phases. See the
-[roadmap](building-a-tiny-educational-llm.md) for the planned phase order and
-[docs/spec.md](docs/spec.md) for the recorded project state.
+Phase 4 causal/look-ahead masking is the active coding handoff. The working
+tree includes the per-call `causal` opt-in while omitted calls and
+`causal=False` retain unmasked all-to-all attention. The Phase 4 build, focused
+tests, full suite, example run, and scope audit have not been observed in this
+environment, so Phase 4 is not marked complete. Transformer blocks, training
+and backpropagation, text generation, and a KV cache remain deferred to later
+phases. See the [roadmap](building-a-tiny-educational-llm.md) for the planned
+phase order and [docs/spec.md](docs/spec.md) for the recorded project state.

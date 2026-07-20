@@ -1,0 +1,34 @@
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+*.so
+
+# ── Virtual environments ────────────────────────────
+.venv/
+env/
+venv/
+
+# ── Testing ─────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+coverage/
+
+# ── IDE / Editor ────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Project-specific ────────────────────────────────
+.sdlc/
